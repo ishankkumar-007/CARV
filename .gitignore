@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Log files
+# logs/*.log
+# *.log
+
+# QEMU and VM files
+*.img
+*.qcow2
+*.iso
+*.vmdk
+test_vm.img
+minimal_test.img
+alpine.iso
+*.bin
+
+# QMP and trace files
+/tmp/qmp-sock
+qmp-sock
+*.trace
+trace-events
+qemu-trace.log
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+tmp/
+
+# Output files
+# alerts.log
+*.out
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Distribution files
+.dist/
+
+# Cache
+.cache/
+*.cache
+
+# Coverage and testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Documentation builds
+docs/_build/
+docs/*.pdf
+
+# Project specific
+# Keep example traces
+!traces/normal_trace.log
+!traces/anomalous_trace.log
+
+# Keep example configs
+!configs/policy.json
+
+# Keep screenshots for documentation
+!screenshots/*.png
+!screenshots/*.jpg
