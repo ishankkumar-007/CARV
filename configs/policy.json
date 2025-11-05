@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "description": "CARV Policy Configuration - Context-Aware Security Rules",
+  "rules": [
+    {
+      "id": "RULE_001",
+      "name": "Privilege Escalation Chain",
+      "description": "Detects when guest code executes ring-0 operations without entering kernel context",
+      "severity": "critical",
+      "event": "privilege_change",
+      "context": {
+        "vm_state": "running",
+        "actor": "guest_user_proc",
+        "privilege_level": "kernel"
+      },
+      "condition": "unexpected_privilege_chain",
+      "action": "alert: possible privilege escalation",
+      "enabled": true
+    },
+    {
+      "id": "RULE_002",
+      "name": "Unauthorized Nested Virtualization",
+      "description": "Flags unexpected VMCALL/VMLAUNCH instructions from non-hypervisor process",
+      "severity": "critical",
+      "event": "vmcall",
+      "context": {
+        "actor": "!hypervisor"
+      },
+      "condition": "vmcall_from_non_hypervisor",
+      "action": "alert: unauthorized nested virtualization attempt",
+      "enabled": true
+    },
+    {
+      "id": "RULE_003",
+      "name": "Abnormal VMExit Frequency",
+      "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+      "severity": "high",
+      "event": "vm_exit",
+      "context": {
+        "frequency_threshold": 50,
+        "time_window": 5.0
+      },
+      "condition": "excessive_vmexit_frequency",
+      "action": "alert: abnormal VMExit pattern detected",
+      "enabled": true
+    },
+    {
+      "id": "RULE_004",
+      "name": "Firmware Tampering",
+      "description": "Detects execution from non-verified firmware or boot regions after initialization",
+      "severity": "critical",
+      "event": "execution",
+      "context": {
+        "boot_stage": "completed",
+        "firmware_verified": false
+      },
+      "condition": "unverified_firmware_execution",
+      "action": "alert: firmware tampering detected",
+      "enabled": true
+    },
+    {
+      "id": "RULE_005",
+      "name": "Unauthorized MMIO Access",
+      "description": "Identifies writes to device or port addresses outside declared device mapping",
+      "severity": "high",
+      "event": "mmio_write",
+      "context": {
+        "authorized_ranges": [
+          "0x0-0xFFF",
+          "0x3F8-0x3FF"
+        ]
+      },
+      "condition": "mmio_out_of_range",
+      "action": "alert: unauthorized MMIO access",
+      "enabled": true
+    }
+  ],
+  "global_settings": {
+    "window_size": 100,
+    "time_window": 60.0,
+    "alert_threshold": "medium",
+    "log_all_events": false
+  }
+}

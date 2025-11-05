@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""
+CARVCTL - Context-Aware Runtime Verifier Control Tool
+CLI interface for CARV runtime security monitoring
+"""
+
+import argparse
+import sys
+import os
+import time
+import signal
+from pathlib import Path
+
+# Add parent directory to path for imports
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from carv.event_listener import EventListener
+from carv.context_builder import ContextBuilder
+from carv.context_evaluator import ContextEvaluator
+from carv.alert_engine import AlertEngine
+
+
+class CARVController:
+    """
+    Main controller for CARV runtime monitoring
+    """
+    
+    def __init__(self, args):
+        self.args = args
+        self.running = False
+        
+        # Initialize components
+        self.event_listener = None
+        self.context_builder = None
+        self.context_evaluator = None
+        self.alert_engine = None
+        
+        # Setup signal handlers
+        signal.signal(signal.SIGINT, self._signal_handler)
+        signal.signal(signal.SIGTERM, self._signal_handler)
+    
+    def _signal_handler(self, signum, frame):
+        """Handle shutdown signals gracefully"""
+        print("\n[CARV] Shutting down...")
+        self.running = False
+    
+    def initialize(self):
+        """
+        Initialize all CARV components
+        """
+        print("[CARV] Initializing Context-Aware Runtime Verifier...")
+        
+        # Initialize Context Builder
+        self.context_builder = ContextBuilder(
+            window_size=100,
+            time_window=60.0
+        )
+        print("[CARV] Context Builder initialized")
+        
+        # Initialize Context Evaluator
+        self.context_evaluator = ContextEvaluator(
+            policy_path=self.args.config
+        )
+        print(f"[CARV] Context Evaluator initialized with {len(self.context_evaluator.rules)} rules")
+        
+        # Initialize Alert Engine
+        self.alert_engine = AlertEngine(
+            output_path=self.args.output,
+            verbose=not self.args.quiet
+        )
+        print(f"[CARV] Alert Engine initialized (output: {self.args.output})")
+        
+        # Initialize Event Listener
+        if self.args.replay:
+            # Replay mode
+            print(f"[CARV] Running in REPLAY mode (trace: {self.args.replay})")
+            self.event_listener = EventListener(
+                qmp_socket_path=None,
+                trace_file=self.args.replay
+            )
+        else:
+            # Live mode
+            vm_socket = self.args.vm or '/tmp/qmp-sock'
+            print(f"[CARV] Running in LIVE mode (VM: {vm_socket})")
+            self.event_listener = EventListener(
+                qmp_socket_path=vm_socket,
+                trace_file=None
+            )
+            
+            # Connect to VM
+            if not self.event_listener.connect():
+                print("[CARV] Failed to connect to VM. Exiting.")
+                return False
+        
+        print("[CARV] All components initialized successfully")
+        return True
+    
+    def run(self):
+        """
+        Main monitoring loop
+        """
+        if not self.initialize():
+            return 1
+        
+        print("[CARV] Starting runtime monitoring...")
+        print("[CARV] Press Ctrl+C to stop\n")
+        
+        self.running = True
+        event_count = 0
+        
+        try:
+            if self.args.replay:
+                # Replay mode: process all events from trace file
+                events = self.event_listener.listen_events()
+                print(f"[CARV] Processing {len(events)} events from trace file...")
+                
+                for event in events:
+                    self._process_event(event)
+                    event_count += 1
+                
+                print(f"\n[CARV] Replay complete. Processed {event_count} events.")
+                
+            else:
+                # Live monitoring mode
+                while self.running:
+                    # Listen for events
+                    events = self.event_listener.listen_events(timeout=1.0)
+                    
+                    for event in events:
+                        self._process_event(event)
+                        event_count += 1
+                    
+                    # Small delay to prevent CPU spinning
+                    time.sleep(0.1)
+        
+        except KeyboardInterrupt:
+            print("\n[CARV] Interrupted by user")
+        
+        except Exception as e:
+            print(f"\n[CARV] Error during monitoring: {e}")
+            import traceback
+            traceback.print_exc()
+        
+        finally:
+            self._cleanup()
+        
+        return 0
+    
+    def _process_event(self, event):
+        """
+        Process a single event through the CARV pipeline
+        
+        Args:
+            event: Structured event dictionary
+        """
+        # Add event to context builder
+        context_node = self.context_builder.add_event(event)
+        
+        # Get current context
+        context = self.context_builder.get_context_summary()
+        
+        # Evaluate event against rules
+        detections = self.context_evaluator.evaluate(event, context)
+        
+        # Emit alerts for any detections
+        for detection in detections:
+            self.alert_engine.emit_alert(detection)
+    
+    def _cleanup(self):
+        """
+        Cleanup and finalize monitoring session
+        """
+        print("\n[CARV] Finalizing...")
+        
+        # Disconnect event listener
+        if self.event_listener:
+            self.event_listener.disconnect()
+        
+        # Print summary if requested
+        if self.args.summary or not self.args.quiet:
+            self.print_summary()
+        
+        print("[CARV] Shutdown complete")
+    
+    def print_summary(self):
+        """
+        Print runtime context summary and alert statistics
+        """
+        if not self.context_builder or not self.alert_engine:
+            return
+        
+        # Print alert summary
+        self.alert_engine.print_summary()
+        
+        # Print context summary
+        context = self.context_builder.get_context_summary()
+        
+        print("="*80)
+        print("RUNTIME CONTEXT SUMMARY")
+        print("="*80)
+        print(f"Total Events Processed: {context['event_count']}")
+        print(f"Current VM State:       {context['current_state']['vm_state']}")
+        print(f"Boot Stage:             {context['current_state']['boot_stage']}")
+        print(f"Privilege Level:        {context['current_state']['privilege_level']}")
+        print(f"Active Devices:         {', '.join(context['current_state']['active_devices']) if context['current_state']['active_devices'] else 'None'}")
+        print(f"\nActive Actors:          {', '.join(context['active_actors']) if context['active_actors'] else 'None'}")
+        print(f"\nRecent Events:          {' → '.join(context['recent_events'][-10:])}")
+        print(f"\nEvent Frequency:")
+        for event_type, count in sorted(context['event_frequency'].items(), key=lambda x: x[1], reverse=True)[:5]:
+            print(f"  {event_type:30} : {count}")
+        print("="*80 + "\n")
+
+
+def main():
+    """
+    Main entry point for carvctl
+    """
+    parser = argparse.ArgumentParser(
+        description='CARV - Context-Aware Runtime Verifier for Virtual Machines',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  # Monitor a running VM
+  carvctl --vm /tmp/qmp-sock --config policy.json --output alerts.log
+  
+  # Replay a captured trace
+  carvctl --replay trace.log --config policy.json --output alerts.log
+  
+  # Run with summary output
+  carvctl --vm /tmp/qmp-sock --config policy.json --summary
+  
+  # Generate default policy file
+  carvctl --generate-policy policy.json
+        """
+    )
+    
+    # VM connection options
+    parser.add_argument(
+        '--vm',
+        type=str,
+        help='Target QEMU instance (QMP socket path or VM ID)'
+    )
+    
+    # Configuration options
+    parser.add_argument(
+        '--config',
+        type=str,
+        help='Path to policy or context rules (JSON)'
+    )
+    
+    # Output options
+    parser.add_argument(
+        '--output',
+        type=str,
+        default='alerts.log',
+        help='Output alert and event logs (default: alerts.log)'
+    )
+    
+    # Operational modes
+    parser.add_argument(
+        '--summary',
+        action='store_true',
+        help='Print runtime context summary at end'
+    )
+    
+    parser.add_argument(
+        '--replay',
+        type=str,
+        help='Replay previously captured trace for analysis'
+    )
+    
+    parser.add_argument(
+        '--quiet',
+        action='store_true',
+        help='Suppress console output (log to file only)'
+    )
+    
+    # Utility options
+    parser.add_argument(
+        '--generate-policy',
+        type=str,
+        metavar='FILE',
+        help='Generate default policy file and exit'
+    )
+    
+    parser.add_argument(
+        '--version',
+        action='version',
+        version='CARV v1.0.0'
+    )
+    
+    args = parser.parse_args()
+    
+    # Handle special operations
+    if args.generate_policy:
+        generate_default_policy(args.generate_policy)
+        return 0
+    
+    # Validate arguments
+    if not args.replay and not args.vm:
+        parser.error("Either --vm or --replay must be specified")
+    
+    # Create and run controller
+    controller = CARVController(args)
+    return controller.run()
+
+
+def generate_default_policy(output_path: str):
+    """
+    Generate default policy file
+    
+    Args:
+        output_path: Path to output file
+    """
+    evaluator = ContextEvaluator()
+    evaluator.export_rules(output_path)
+    print(f"[CARV] Generated default policy: {output_path}")
+
+
+if __name__ == '__main__':
+    sys.exit(main())

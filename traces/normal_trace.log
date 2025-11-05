@@ -1,0 +1,24 @@
+# CARV Sample Trace - Normal Operations
+# Timestamp Event Metadata
+1730241000.123 vm_boot device=bios
+1730241000.456 firmware_load address=0xF0000 verified=true
+1730241001.234 vm_state_change state=running
+1730241002.100 syscall guest_ring=3 syscall_id=1
+1730241002.101 privilege_change from_ring=3 to_ring=0
+1730241002.102 kernel_function func=sys_read
+1730241002.103 privilege_change from_ring=0 to_ring=3
+1730241003.000 io_access port=0x3F8 type=write device=serial
+1730241003.100 mmio_read address=0x500 size=4 device=pci
+1730241004.000 vm_exit reason=io_instruction
+1730241004.001 io_access port=0x3F8 type=read
+1730241004.002 host_callback
+1730241005.000 interrupt vector=0x20 type=timer
+1730241006.000 syscall guest_ring=3 syscall_id=2
+1730241006.001 privilege_change from_ring=3 to_ring=0
+1730241006.002 kernel_function func=sys_write
+1730241006.003 privilege_change from_ring=0 to_ring=3
+1730241007.000 device_access device=disk type=read sector=100
+1730241008.000 mmio_write address=0x600 size=4 device=pci value=0x1234
+1730241009.000 vm_exit reason=external_interrupt
+1730241009.100 interrupt_handler vector=0x21
+1730241010.000 idle

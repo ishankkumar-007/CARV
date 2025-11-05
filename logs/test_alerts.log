@@ -1,0 +1,1288 @@
+# CARV Alert Log
+# Generated: 2025-11-05 00:58:51
+#==============================================================================
+
+{
+  "alert_id": 1,
+  "timestamp": 1730241004.0,
+  "timestamp_human": "2024-10-29 18:30:04.000",
+  "severity": "critical",
+  "rule_id": "RULE_002",
+  "rule_name": "Unauthorized Nested Virtualization",
+  "description": "Flags unexpected VMCALL/VMLAUNCH instructions from non-hypervisor process",
+  "triggering_event": {
+    "type": "vmcall",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "actor": "guest_user_proc",
+      "instruction": "VMCALL"
+    },
+    "event_chain": [
+      "privilege_change",
+      "kernel_memory_access",
+      "privilege_change",
+      "syscall",
+      "vmcall",
+      "vmcall"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_boot",
+      "firmware_load",
+      "vm_state_change",
+      "vm_exit",
+      "privilege_change",
+      "kernel_memory_access",
+      "privilege_change",
+      "syscall",
+      "vmcall"
+    ]
+  },
+  "causal_explanation": "Unauthorized nested virtualization attempt: unknown executed vmcall instruction, which is only permitted for hypervisor components. This may indicate a hypervisor escape attempt or malicious nested VM injection.",
+  "recommended_action": "alert: unauthorized nested virtualization attempt",
+  "impact": "Hypervisor escape, host system compromise, VM isolation breach"
+}
+
+================================================================================
+ALERT #1: Unauthorized Nested Virtualization
+================================================================================
+Timestamp: 2024-10-29 18:30:04.000
+Severity:  CRITICAL
+Rule ID:   RULE_002
+
+Description:
+  Flags unexpected VMCALL/VMLAUNCH instructions from non-hypervisor process
+
+Causal Explanation:
+  Unauthorized nested virtualization attempt: unknown executed vmcall instruction, which is only permitted for hypervisor components. This may indicate a hypervisor escape attempt or malicious nested VM injection.
+
+Triggering Event:
+  Type:       vmcall
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: privilege_change → kernel_memory_access → privilege_change → syscall → vmcall → vmcall
+
+Impact: Hypervisor escape, host system compromise, VM isolation breach
+Action: alert: unauthorized nested virtualization attempt
+================================================================================
+
+
+{
+  "alert_id": 2,
+  "timestamp": 1730241004.0,
+  "timestamp_human": "2024-10-29 18:30:04.000",
+  "severity": "critical",
+  "rule_id": "RULE_002",
+  "rule_name": "Unauthorized Nested Virtualization",
+  "description": "Flags unexpected VMCALL/VMLAUNCH instructions from non-hypervisor process",
+  "triggering_event": {
+    "type": "vmcall",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "actor": "guest_user_proc",
+      "instruction": "VMCALL"
+    },
+    "event_chain": [
+      "privilege_change",
+      "kernel_memory_access",
+      "privilege_change",
+      "syscall",
+      "vmcall",
+      "vmcall"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_boot",
+      "firmware_load",
+      "vm_state_change",
+      "vm_exit",
+      "privilege_change",
+      "kernel_memory_access",
+      "privilege_change",
+      "syscall",
+      "vmcall"
+    ]
+  },
+  "causal_explanation": "Unauthorized nested virtualization attempt: unknown executed vmcall instruction, which is only permitted for hypervisor components. This may indicate a hypervisor escape attempt or malicious nested VM injection.",
+  "recommended_action": "alert: unauthorized nested virtualization attempt",
+  "impact": "Hypervisor escape, host system compromise, VM isolation breach"
+}
+
+================================================================================
+ALERT #2: Unauthorized Nested Virtualization
+================================================================================
+Timestamp: 2024-10-29 18:30:04.000
+Severity:  CRITICAL
+Rule ID:   RULE_002
+
+Description:
+  Flags unexpected VMCALL/VMLAUNCH instructions from non-hypervisor process
+
+Causal Explanation:
+  Unauthorized nested virtualization attempt: unknown executed vmcall instruction, which is only permitted for hypervisor components. This may indicate a hypervisor escape attempt or malicious nested VM injection.
+
+Triggering Event:
+  Type:       vmcall
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: privilege_change → kernel_memory_access → privilege_change → syscall → vmcall → vmcall
+
+Impact: Hypervisor escape, host system compromise, VM isolation breach
+Action: alert: unauthorized nested virtualization attempt
+================================================================================
+
+
+{
+  "alert_id": 3,
+  "timestamp": 1730241005.48,
+  "timestamp_human": "2024-10-29 18:30:05.480",
+  "severity": "high",
+  "rule_id": "RULE_003",
+  "rule_name": "Abnormal VMExit Frequency",
+  "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+  "triggering_event": {
+    "type": "vm_exit",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "reason": "io_instruction"
+    },
+    "event_chain": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "causal_explanation": "Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.",
+  "recommended_action": "alert: abnormal VMExit pattern detected",
+  "impact": "System instability, potential denial of service, resource exhaustion"
+}
+
+================================================================================
+ALERT #3: Abnormal VMExit Frequency
+================================================================================
+Timestamp: 2024-10-29 18:30:05.480
+Severity:  HIGH
+Rule ID:   RULE_003
+
+Description:
+  Detects repetitive VMExits within short intervals (possible escape or crash attempt)
+
+Causal Explanation:
+  Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.
+
+Triggering Event:
+  Type:       vm_exit
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit → vm_exit
+
+Impact: System instability, potential denial of service, resource exhaustion
+Action: alert: abnormal VMExit pattern detected
+================================================================================
+
+
+{
+  "alert_id": 4,
+  "timestamp": 1730241005.48,
+  "timestamp_human": "2024-10-29 18:30:05.480",
+  "severity": "high",
+  "rule_id": "RULE_003",
+  "rule_name": "Abnormal VMExit Frequency",
+  "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+  "triggering_event": {
+    "type": "vm_exit",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "reason": "io_instruction"
+    },
+    "event_chain": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "causal_explanation": "Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.",
+  "recommended_action": "alert: abnormal VMExit pattern detected",
+  "impact": "System instability, potential denial of service, resource exhaustion"
+}
+
+================================================================================
+ALERT #4: Abnormal VMExit Frequency
+================================================================================
+Timestamp: 2024-10-29 18:30:05.480
+Severity:  HIGH
+Rule ID:   RULE_003
+
+Description:
+  Detects repetitive VMExits within short intervals (possible escape or crash attempt)
+
+Causal Explanation:
+  Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.
+
+Triggering Event:
+  Type:       vm_exit
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit → vm_exit
+
+Impact: System instability, potential denial of service, resource exhaustion
+Action: alert: abnormal VMExit pattern detected
+================================================================================
+
+
+{
+  "alert_id": 5,
+  "timestamp": 1730241005.49,
+  "timestamp_human": "2024-10-29 18:30:05.490",
+  "severity": "high",
+  "rule_id": "RULE_003",
+  "rule_name": "Abnormal VMExit Frequency",
+  "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+  "triggering_event": {
+    "type": "vm_exit",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "reason": "io_instruction"
+    },
+    "event_chain": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "causal_explanation": "Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.",
+  "recommended_action": "alert: abnormal VMExit pattern detected",
+  "impact": "System instability, potential denial of service, resource exhaustion"
+}
+
+================================================================================
+ALERT #5: Abnormal VMExit Frequency
+================================================================================
+Timestamp: 2024-10-29 18:30:05.490
+Severity:  HIGH
+Rule ID:   RULE_003
+
+Description:
+  Detects repetitive VMExits within short intervals (possible escape or crash attempt)
+
+Causal Explanation:
+  Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.
+
+Triggering Event:
+  Type:       vm_exit
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit → vm_exit
+
+Impact: System instability, potential denial of service, resource exhaustion
+Action: alert: abnormal VMExit pattern detected
+================================================================================
+
+
+{
+  "alert_id": 6,
+  "timestamp": 1730241005.49,
+  "timestamp_human": "2024-10-29 18:30:05.490",
+  "severity": "high",
+  "rule_id": "RULE_003",
+  "rule_name": "Abnormal VMExit Frequency",
+  "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+  "triggering_event": {
+    "type": "vm_exit",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "reason": "io_instruction"
+    },
+    "event_chain": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "causal_explanation": "Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.",
+  "recommended_action": "alert: abnormal VMExit pattern detected",
+  "impact": "System instability, potential denial of service, resource exhaustion"
+}
+
+================================================================================
+ALERT #6: Abnormal VMExit Frequency
+================================================================================
+Timestamp: 2024-10-29 18:30:05.490
+Severity:  HIGH
+Rule ID:   RULE_003
+
+Description:
+  Detects repetitive VMExits within short intervals (possible escape or crash attempt)
+
+Causal Explanation:
+  Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.
+
+Triggering Event:
+  Type:       vm_exit
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit → vm_exit
+
+Impact: System instability, potential denial of service, resource exhaustion
+Action: alert: abnormal VMExit pattern detected
+================================================================================
+
+
+{
+  "alert_id": 7,
+  "timestamp": 1730241005.5,
+  "timestamp_human": "2024-10-29 18:30:05.500",
+  "severity": "high",
+  "rule_id": "RULE_003",
+  "rule_name": "Abnormal VMExit Frequency",
+  "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+  "triggering_event": {
+    "type": "vm_exit",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "reason": "io_instruction"
+    },
+    "event_chain": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "causal_explanation": "Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.",
+  "recommended_action": "alert: abnormal VMExit pattern detected",
+  "impact": "System instability, potential denial of service, resource exhaustion"
+}
+
+================================================================================
+ALERT #7: Abnormal VMExit Frequency
+================================================================================
+Timestamp: 2024-10-29 18:30:05.500
+Severity:  HIGH
+Rule ID:   RULE_003
+
+Description:
+  Detects repetitive VMExits within short intervals (possible escape or crash attempt)
+
+Causal Explanation:
+  Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.
+
+Triggering Event:
+  Type:       vm_exit
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit → vm_exit
+
+Impact: System instability, potential denial of service, resource exhaustion
+Action: alert: abnormal VMExit pattern detected
+================================================================================
+
+
+{
+  "alert_id": 8,
+  "timestamp": 1730241005.5,
+  "timestamp_human": "2024-10-29 18:30:05.500",
+  "severity": "high",
+  "rule_id": "RULE_003",
+  "rule_name": "Abnormal VMExit Frequency",
+  "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+  "triggering_event": {
+    "type": "vm_exit",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "reason": "io_instruction"
+    },
+    "event_chain": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "causal_explanation": "Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.",
+  "recommended_action": "alert: abnormal VMExit pattern detected",
+  "impact": "System instability, potential denial of service, resource exhaustion"
+}
+
+================================================================================
+ALERT #8: Abnormal VMExit Frequency
+================================================================================
+Timestamp: 2024-10-29 18:30:05.500
+Severity:  HIGH
+Rule ID:   RULE_003
+
+Description:
+  Detects repetitive VMExits within short intervals (possible escape or crash attempt)
+
+Causal Explanation:
+  Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.
+
+Triggering Event:
+  Type:       vm_exit
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit → vm_exit
+
+Impact: System instability, potential denial of service, resource exhaustion
+Action: alert: abnormal VMExit pattern detected
+================================================================================
+
+
+{
+  "alert_id": 9,
+  "timestamp": 1730241005.51,
+  "timestamp_human": "2024-10-29 18:30:05.510",
+  "severity": "high",
+  "rule_id": "RULE_003",
+  "rule_name": "Abnormal VMExit Frequency",
+  "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+  "triggering_event": {
+    "type": "vm_exit",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "reason": "io_instruction"
+    },
+    "event_chain": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "causal_explanation": "Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.",
+  "recommended_action": "alert: abnormal VMExit pattern detected",
+  "impact": "System instability, potential denial of service, resource exhaustion"
+}
+
+================================================================================
+ALERT #9: Abnormal VMExit Frequency
+================================================================================
+Timestamp: 2024-10-29 18:30:05.510
+Severity:  HIGH
+Rule ID:   RULE_003
+
+Description:
+  Detects repetitive VMExits within short intervals (possible escape or crash attempt)
+
+Causal Explanation:
+  Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.
+
+Triggering Event:
+  Type:       vm_exit
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit → vm_exit
+
+Impact: System instability, potential denial of service, resource exhaustion
+Action: alert: abnormal VMExit pattern detected
+================================================================================
+
+
+{
+  "alert_id": 10,
+  "timestamp": 1730241005.51,
+  "timestamp_human": "2024-10-29 18:30:05.510",
+  "severity": "high",
+  "rule_id": "RULE_003",
+  "rule_name": "Abnormal VMExit Frequency",
+  "description": "Detects repetitive VMExits within short intervals (possible escape or crash attempt)",
+  "triggering_event": {
+    "type": "vm_exit",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "reason": "io_instruction"
+    },
+    "event_chain": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit"
+    ]
+  },
+  "causal_explanation": "Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit \u2192 vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.",
+  "recommended_action": "alert: abnormal VMExit pattern detected",
+  "impact": "System instability, potential denial of service, resource exhaustion"
+}
+
+================================================================================
+ALERT #10: Abnormal VMExit Frequency
+================================================================================
+Timestamp: 2024-10-29 18:30:05.510
+Severity:  HIGH
+Rule ID:   RULE_003
+
+Description:
+  Detects repetitive VMExits within short intervals (possible escape or crash attempt)
+
+Causal Explanation:
+  Abnormal VMExit frequency detected: 0 VMExits within a 5-second window. Recent event pattern: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit. This may indicate a hypervisor escape attempt, denial-of-service attack, or system instability.
+
+Triggering Event:
+  Type:       vm_exit
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → vm_exit → vm_exit → vm_exit → vm_exit → vm_exit
+
+Impact: System instability, potential denial of service, resource exhaustion
+Action: alert: abnormal VMExit pattern detected
+================================================================================
+
+
+{
+  "alert_id": 11,
+  "timestamp": 1730241008.0,
+  "timestamp_human": "2024-10-29 18:30:08.000",
+  "severity": "high",
+  "rule_id": "RULE_005",
+  "rule_name": "Unauthorized MMIO Access",
+  "description": "Identifies writes to device or port addresses outside declared device mapping",
+  "triggering_event": {
+    "type": "mmio_write",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "address": "0xDEAD",
+      "port": "0xDEAD",
+      "size": "4",
+      "value": "0xBEEF",
+      "actor": "guest_user_proc"
+    },
+    "event_chain": [
+      "vm_exit",
+      "syscall",
+      "execution",
+      "firmware_modification",
+      "mmio_write",
+      "mmio_write"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "syscall",
+      "execution",
+      "firmware_modification",
+      "mmio_write"
+    ]
+  },
+  "causal_explanation": "Unauthorized MMIO access: unknown attempted write to port/address 0xDEAD, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.",
+  "recommended_action": "alert: unauthorized MMIO access",
+  "impact": "Unauthorized device access, DMA attacks, hardware manipulation"
+}
+
+================================================================================
+ALERT #11: Unauthorized MMIO Access
+================================================================================
+Timestamp: 2024-10-29 18:30:08.000
+Severity:  HIGH
+Rule ID:   RULE_005
+
+Description:
+  Identifies writes to device or port addresses outside declared device mapping
+
+Causal Explanation:
+  Unauthorized MMIO access: unknown attempted write to port/address 0xDEAD, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.
+
+Triggering Event:
+  Type:       mmio_write
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → syscall → execution → firmware_modification → mmio_write → mmio_write
+
+Impact: Unauthorized device access, DMA attacks, hardware manipulation
+Action: alert: unauthorized MMIO access
+================================================================================
+
+
+{
+  "alert_id": 12,
+  "timestamp": 1730241008.0,
+  "timestamp_human": "2024-10-29 18:30:08.000",
+  "severity": "high",
+  "rule_id": "RULE_005",
+  "rule_name": "Unauthorized MMIO Access",
+  "description": "Identifies writes to device or port addresses outside declared device mapping",
+  "triggering_event": {
+    "type": "mmio_write",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "address": "0xDEAD",
+      "port": "0xDEAD",
+      "size": "4",
+      "value": "0xBEEF",
+      "actor": "guest_user_proc"
+    },
+    "event_chain": [
+      "vm_exit",
+      "syscall",
+      "execution",
+      "firmware_modification",
+      "mmio_write",
+      "mmio_write"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "syscall",
+      "execution",
+      "firmware_modification",
+      "mmio_write"
+    ]
+  },
+  "causal_explanation": "Unauthorized MMIO access: unknown attempted write to port/address 0xDEAD, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.",
+  "recommended_action": "alert: unauthorized MMIO access",
+  "impact": "Unauthorized device access, DMA attacks, hardware manipulation"
+}
+
+================================================================================
+ALERT #12: Unauthorized MMIO Access
+================================================================================
+Timestamp: 2024-10-29 18:30:08.000
+Severity:  HIGH
+Rule ID:   RULE_005
+
+Description:
+  Identifies writes to device or port addresses outside declared device mapping
+
+Causal Explanation:
+  Unauthorized MMIO access: unknown attempted write to port/address 0xDEAD, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.
+
+Triggering Event:
+  Type:       mmio_write
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: vm_exit → syscall → execution → firmware_modification → mmio_write → mmio_write
+
+Impact: Unauthorized device access, DMA attacks, hardware manipulation
+Action: alert: unauthorized MMIO access
+================================================================================
+
+
+{
+  "alert_id": 13,
+  "timestamp": 1730241009.0,
+  "timestamp_human": "2024-10-29 18:30:09.000",
+  "severity": "high",
+  "rule_id": "RULE_005",
+  "rule_name": "Unauthorized MMIO Access",
+  "description": "Identifies writes to device or port addresses outside declared device mapping",
+  "triggering_event": {
+    "type": "io_write",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "port": "0xFFFF",
+      "value": "0x1234",
+      "actor": "guest_user_proc"
+    },
+    "event_chain": [
+      "execution",
+      "firmware_modification",
+      "mmio_write",
+      "device_error",
+      "io_write",
+      "io_write"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios",
+        "unknown"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "syscall",
+      "execution",
+      "firmware_modification",
+      "mmio_write",
+      "device_error",
+      "io_write"
+    ]
+  },
+  "causal_explanation": "Unauthorized MMIO access: unknown attempted write to port/address 0xFFFF, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.",
+  "recommended_action": "alert: unauthorized MMIO access",
+  "impact": "Unauthorized device access, DMA attacks, hardware manipulation"
+}
+
+================================================================================
+ALERT #13: Unauthorized MMIO Access
+================================================================================
+Timestamp: 2024-10-29 18:30:09.000
+Severity:  HIGH
+Rule ID:   RULE_005
+
+Description:
+  Identifies writes to device or port addresses outside declared device mapping
+
+Causal Explanation:
+  Unauthorized MMIO access: unknown attempted write to port/address 0xFFFF, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.
+
+Triggering Event:
+  Type:       io_write
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: execution → firmware_modification → mmio_write → device_error → io_write → io_write
+
+Impact: Unauthorized device access, DMA attacks, hardware manipulation
+Action: alert: unauthorized MMIO access
+================================================================================
+
+
+{
+  "alert_id": 14,
+  "timestamp": 1730241009.0,
+  "timestamp_human": "2024-10-29 18:30:09.000",
+  "severity": "high",
+  "rule_id": "RULE_005",
+  "rule_name": "Unauthorized MMIO Access",
+  "description": "Identifies writes to device or port addresses outside declared device mapping",
+  "triggering_event": {
+    "type": "io_write",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "port": "0xFFFF",
+      "value": "0x1234",
+      "actor": "guest_user_proc"
+    },
+    "event_chain": [
+      "execution",
+      "firmware_modification",
+      "mmio_write",
+      "device_error",
+      "io_write",
+      "io_write"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios",
+        "unknown"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "syscall",
+      "execution",
+      "firmware_modification",
+      "mmio_write",
+      "device_error",
+      "io_write"
+    ]
+  },
+  "causal_explanation": "Unauthorized MMIO access: unknown attempted write to port/address 0xFFFF, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.",
+  "recommended_action": "alert: unauthorized MMIO access",
+  "impact": "Unauthorized device access, DMA attacks, hardware manipulation"
+}
+
+================================================================================
+ALERT #14: Unauthorized MMIO Access
+================================================================================
+Timestamp: 2024-10-29 18:30:09.000
+Severity:  HIGH
+Rule ID:   RULE_005
+
+Description:
+  Identifies writes to device or port addresses outside declared device mapping
+
+Causal Explanation:
+  Unauthorized MMIO access: unknown attempted write to port/address 0xFFFF, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.
+
+Triggering Event:
+  Type:       io_write
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: execution → firmware_modification → mmio_write → device_error → io_write → io_write
+
+Impact: Unauthorized device access, DMA attacks, hardware manipulation
+Action: alert: unauthorized MMIO access
+================================================================================
+
+
+{
+  "alert_id": 15,
+  "timestamp": 1730241009.001,
+  "timestamp_human": "2024-10-29 18:30:09.001",
+  "severity": "high",
+  "rule_id": "RULE_005",
+  "rule_name": "Unauthorized MMIO Access",
+  "description": "Identifies writes to device or port addresses outside declared device mapping",
+  "triggering_event": {
+    "type": "mmio_write",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "address": "0x10000",
+      "size": "8",
+      "value": "0xCAFEBABE"
+    },
+    "event_chain": [
+      "firmware_modification",
+      "mmio_write",
+      "device_error",
+      "io_write",
+      "mmio_write",
+      "mmio_write"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios",
+        "unknown"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "syscall",
+      "execution",
+      "firmware_modification",
+      "mmio_write",
+      "device_error",
+      "io_write",
+      "mmio_write"
+    ]
+  },
+  "causal_explanation": "Unauthorized MMIO access: unknown attempted write to port/address 0x10000, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.",
+  "recommended_action": "alert: unauthorized MMIO access",
+  "impact": "Unauthorized device access, DMA attacks, hardware manipulation"
+}
+
+================================================================================
+ALERT #15: Unauthorized MMIO Access
+================================================================================
+Timestamp: 2024-10-29 18:30:09.001
+Severity:  HIGH
+Rule ID:   RULE_005
+
+Description:
+  Identifies writes to device or port addresses outside declared device mapping
+
+Causal Explanation:
+  Unauthorized MMIO access: unknown attempted write to port/address 0x10000, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.
+
+Triggering Event:
+  Type:       mmio_write
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: firmware_modification → mmio_write → device_error → io_write → mmio_write → mmio_write
+
+Impact: Unauthorized device access, DMA attacks, hardware manipulation
+Action: alert: unauthorized MMIO access
+================================================================================
+
+
+{
+  "alert_id": 16,
+  "timestamp": 1730241009.001,
+  "timestamp_human": "2024-10-29 18:30:09.001",
+  "severity": "high",
+  "rule_id": "RULE_005",
+  "rule_name": "Unauthorized MMIO Access",
+  "description": "Identifies writes to device or port addresses outside declared device mapping",
+  "triggering_event": {
+    "type": "mmio_write",
+    "actor": "unknown",
+    "vm_state": "unknown",
+    "metadata": {
+      "address": "0x10000",
+      "size": "8",
+      "value": "0xCAFEBABE"
+    },
+    "event_chain": [
+      "firmware_modification",
+      "mmio_write",
+      "device_error",
+      "io_write",
+      "mmio_write",
+      "mmio_write"
+    ]
+  },
+  "context_snapshot": {
+    "state": {
+      "vm_state": "unknown",
+      "boot_stage": "unknown",
+      "privilege_level": "user",
+      "active_devices": [
+        "bios",
+        "unknown"
+      ],
+      "firmware_verified": false
+    },
+    "active_actors": [
+      "unknown"
+    ],
+    "recent_events": [
+      "vm_exit",
+      "vm_exit",
+      "vm_exit",
+      "syscall",
+      "execution",
+      "firmware_modification",
+      "mmio_write",
+      "device_error",
+      "io_write",
+      "mmio_write"
+    ]
+  },
+  "causal_explanation": "Unauthorized MMIO access: unknown attempted write to port/address 0x10000, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.",
+  "recommended_action": "alert: unauthorized MMIO access",
+  "impact": "Unauthorized device access, DMA attacks, hardware manipulation"
+}
+
+================================================================================
+ALERT #16: Unauthorized MMIO Access
+================================================================================
+Timestamp: 2024-10-29 18:30:09.001
+Severity:  HIGH
+Rule ID:   RULE_005
+
+Description:
+  Identifies writes to device or port addresses outside declared device mapping
+
+Causal Explanation:
+  Unauthorized MMIO access: unknown attempted write to port/address 0x10000, which is outside authorized device mappings. This may indicate device misuse, DMA attack, or unauthorized hardware access.
+
+Triggering Event:
+  Type:       mmio_write
+  Actor:      unknown
+  VM State:   unknown
+  Event Chain: firmware_modification → mmio_write → device_error → io_write → mmio_write → mmio_write
+
+Impact: Unauthorized device access, DMA attacks, hardware manipulation
+Action: alert: unauthorized MMIO access
+================================================================================
+
+

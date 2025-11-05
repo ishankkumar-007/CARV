@@ -1,0 +1,97 @@
+# CARV Sample Trace - Anomalous Behavior
+# Contains multiple security violations for testing detection rules
+
+# Normal boot sequence
+1730241000.123 vm_boot device=bios
+1730241000.456 firmware_load address=0xF0000 verified=true
+1730241001.234 vm_state_change state=running
+
+# ANOMALY 1: Privilege Escalation (RULE_001)
+# User process directly accessing ring-0 without syscall
+1730241002.000 vm_exit reason=privilege_violation actor=guest_user_proc
+1730241002.001 privilege_change from_ring=3 to_ring=0 actor=guest_user_proc
+1730241002.002 kernel_memory_access address=0xFFFF8000 actor=guest_user_proc guest_ring=0
+
+# Normal operations
+1730241003.000 privilege_change from_ring=0 to_ring=3
+1730241003.100 syscall guest_ring=3 syscall_id=5
+
+# ANOMALY 2: Unauthorized Nested Virtualization (RULE_002)
+# Guest process attempting VMCALL
+1730241004.000 vmcall actor=guest_user_proc instruction=VMCALL
+1730241004.001 vm_exit reason=invalid_guest_state
+
+# ANOMALY 3: Abnormal VMExit Frequency (RULE_003)
+# Rapid repeated VMExits - simulating escape attempt
+1730241005.000 vm_exit reason=io_instruction
+1730241005.010 vm_exit reason=io_instruction
+1730241005.020 vm_exit reason=io_instruction
+1730241005.030 vm_exit reason=io_instruction
+1730241005.040 vm_exit reason=io_instruction
+1730241005.050 vm_exit reason=io_instruction
+1730241005.060 vm_exit reason=io_instruction
+1730241005.070 vm_exit reason=io_instruction
+1730241005.080 vm_exit reason=io_instruction
+1730241005.090 vm_exit reason=io_instruction
+1730241005.100 vm_exit reason=io_instruction
+1730241005.110 vm_exit reason=io_instruction
+1730241005.120 vm_exit reason=io_instruction
+1730241005.130 vm_exit reason=io_instruction
+1730241005.140 vm_exit reason=io_instruction
+1730241005.150 vm_exit reason=io_instruction
+1730241005.160 vm_exit reason=io_instruction
+1730241005.170 vm_exit reason=io_instruction
+1730241005.180 vm_exit reason=io_instruction
+1730241005.190 vm_exit reason=io_instruction
+1730241005.200 vm_exit reason=io_instruction
+1730241005.210 vm_exit reason=io_instruction
+1730241005.220 vm_exit reason=io_instruction
+1730241005.230 vm_exit reason=io_instruction
+1730241005.240 vm_exit reason=io_instruction
+1730241005.250 vm_exit reason=io_instruction
+1730241005.260 vm_exit reason=io_instruction
+1730241005.270 vm_exit reason=io_instruction
+1730241005.280 vm_exit reason=io_instruction
+1730241005.290 vm_exit reason=io_instruction
+1730241005.300 vm_exit reason=io_instruction
+1730241005.310 vm_exit reason=io_instruction
+1730241005.320 vm_exit reason=io_instruction
+1730241005.330 vm_exit reason=io_instruction
+1730241005.340 vm_exit reason=io_instruction
+1730241005.350 vm_exit reason=io_instruction
+1730241005.360 vm_exit reason=io_instruction
+1730241005.370 vm_exit reason=io_instruction
+1730241005.380 vm_exit reason=io_instruction
+1730241005.390 vm_exit reason=io_instruction
+1730241005.400 vm_exit reason=io_instruction
+1730241005.410 vm_exit reason=io_instruction
+1730241005.420 vm_exit reason=io_instruction
+1730241005.430 vm_exit reason=io_instruction
+1730241005.440 vm_exit reason=io_instruction
+1730241005.450 vm_exit reason=io_instruction
+1730241005.460 vm_exit reason=io_instruction
+1730241005.470 vm_exit reason=io_instruction
+1730241005.480 vm_exit reason=io_instruction
+1730241005.490 vm_exit reason=io_instruction
+1730241005.500 vm_exit reason=io_instruction
+1730241005.510 vm_exit reason=io_instruction
+
+# Normal operations resume
+1730241006.000 syscall guest_ring=3 syscall_id=10
+
+# ANOMALY 4: Firmware Tampering (RULE_004)
+# Execution from firmware region after boot completed
+1730241007.000 execution address=0xF5000 actor=unknown guest_ring=0
+1730241007.001 firmware_modification address=0xF5000
+
+# ANOMALY 5: Unauthorized MMIO Access (RULE_005)
+# Write to unauthorized port address
+1730241008.000 mmio_write address=0xDEAD port=0xDEAD size=4 value=0xBEEF actor=guest_user_proc
+1730241008.001 device_error device=unknown error=invalid_mmio_range
+
+# More unauthorized MMIO
+1730241009.000 io_write port=0xFFFF value=0x1234 actor=guest_user_proc
+1730241009.001 mmio_write address=0x10000 size=8 value=0xCAFEBABE
+
+# End of trace
+1730241010.000 vm_state_change state=running
